@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mit egyek?</title>
+    <link rel="stylesheet" href="szepseg.css">
+    <script src="sorsolas.js" defer></script>
+</head>
+<body>
+<h1>Inspiráció főzéshez</h1>
+  <button id="btn">Mutasd az ötletet</button>
+
+<article class="multi">
+  <div class="group">Alap:</div>
+  <ul id="list"></ul>
+
+  <div class="group">Hús:</div>
+  <ul id="husok"></ul>
+
+  <div class="group">Fehérje:</div>
+  <ul id="feherje"></ul>
+
+  <div class="group">Egyéb:</div>
+  <ul id="egyeb"></ul>
+
+  <div class="group">Zöldségek:</div>
+  <ul id="zoldseg"></ul>
+
+  <div class="group">Fűszerek:</div>
+  <ul id="fuszer"></ul>
+
+  <div class="group">Ha pedig elkészült ételt szeretnél rögtön...</div>
+  <ul id="etel"></ul></article>
+
+  <script>
+    // Példa hozzávaló lista
+    const alap = [
+      "tészta", "barnarizs", "quinoa", "wrap"
+    ];
+
+    const hus = [
+        "csirkehús", "darált hús", "tofu", "lazac", "tonhal"
+    ]
+
+    const feherje = [
+        "bab", "csicseriborsó", "spenót", "zöldborsó", "lencse", "kel", "gomba"
+    ]
+
+    const zoldseg = [
+        "répa", "cékla", "uborka", "hagyma", "burgonya", "édesburgonya", "brokkoli", 
+        "cukkini", "avokádó"
+    ]
+
+    const fuszer = [
+        "rozmaring", "fokhagyma", "oregánó", "bazsalikom", "mustár", "gyömbér", "bors", 
+        "fűszerpaprika"
+    ]
+
+    const egyeb = [
+        "tojás", "szójaszósz", "tejföl", "tejszín", "sajt"
+    ]
+
+    const etel = [
+        "brokkolis tészta", "tésztasaláta zöldségekkel", "spaghetti", "guacamole", 
+        "chilis bab", "orzo", "padthai", "gombás rizotto", "gombás tejszínes tészta",
+        "sült krumpli"
+    ]
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function randomAlap(count = 1) {
+      const mixed = shuffle(alap);
+      return mixed.slice(0, count);
+    } 
+
+     function randomHus(count = 1) {
+      const mixed = shuffle(hus);
+      return mixed.slice(0, count);
+    } 
+
+     function randomFeherje(count = 3) {
+        const mixed = shuffle(feherje);
+        return mixed.slice(0, count);
+     }
+
+     function randomZoldseg(count = 4) {
+        const mixed = shuffle(zoldseg);
+        return mixed.slice(0, count);
+     }
+
+     function randomFuszer(count = 4) {
+        const mixed = shuffle(fuszer);
+        return mixed.slice(0, count);
+     }
+
+     function randomEgyeb(count = 2) {
+        const mixed = shuffle(egyeb);
+        return mixed.slice(0, count);
+     }
+
+     function randomEtel(count =1) {
+        const mixed = shuffle(etel);
+        return mixed.slice(0, count);
+     }
+
+    document.getElementById("btn").addEventListener("click", () => {
+      const chosen = randomAlap(1);
+      const listEl = document.getElementById("list");
+      listEl.innerHTML = "";
+      chosen.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+      const chosen = randomHus(1);
+      const husokEl = document.getElementById("husok");
+      husokEl.innerHTML = "";
+      chosen.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        husokEl.appendChild(li);
+      });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+        const chosen = randomFeherje(3);
+        const feherjeEl = document.getElementById("feherje");
+        feherjeEl.innerHTML = "";
+        chosen.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            feherjeEl.appendChild(li);
+        });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+        const chosen = randomZoldseg(4);
+        const zoldsegEl = document.getElementById("zoldseg");
+        zoldsegEl.innerHTML = "";
+        chosen.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            zoldsegEl.appendChild(li);
+        });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+        const chosen = randomFuszer(4);
+        const fuszerEl = document.getElementById("fuszer");
+        fuszerEl.innerHTML = "";
+        chosen.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            fuszerEl.appendChild(li);
+        });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+        const chosen = randomEgyeb(2);
+        const egyebEl = document.getElementById("egyeb");
+        egyebEl.innerHTML = "";
+        chosen.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            egyebEl.appendChild(li);
+        });
+    });
+
+    document.getElementById("btn").addEventListener("click", () => {
+        const chosen = randomEtel(1);
+        const etelEl = document.getElementById("etel");
+        etelEl.innerHTML = "";
+        chosen.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            etelEl.appendChild(li);
+        });
+    });
+    </script>
+
+    <style>
+        button{
+            margin: 10px;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        *{
+            background-color: #84a2c0;
+            font-size: 20px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .multi {
+            column-count: 2;        
+            column-gap: 3rem;    
+            column-rule: 1px solid #000;
+            break-inside: avoid;
+            break-after: auto;
+        }
+
+        .group {
+            break-inside: avoid;          
+            margin-bottom: 1rem;
+            padding: .5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        h1{
+            text-align: center;
+            font-size: 30px;
+        }
+    </style>
+</body>
